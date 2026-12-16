@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>영어 이맛이야! | 원어민 감각 영어 검색</title>
+<meta name="description" content="영어 단어, 구동사, 문법을 원어민이 느끼는 의미와 실제 예문으로 검색하고 이해하세요.">
+<style>
+:root{--navy:#14213d;--blue:#3157d5;--gold:#ffd66b;--paper:#f5f7fb;--ink:#182238;--muted:#69758d;--line:#e3e8f1;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.65}
+.wrap{width:min(900px,calc(100% - 32px));margin:auto}
+header{background:var(--navy);color:white;padding:17px 0}.brand{font-weight:900;font-size:1.15rem;letter-spacing:-.04em}.brand span{color:var(--gold)}
+.hero{background:linear-gradient(135deg,#14213d,#263f78);color:white;padding:48px 0 44px}.eyebrow{font-size:.85rem;color:#dce5ff}.hero h1{font-size:clamp(2rem,6vw,3.6rem);line-height:1.15;letter-spacing:-.055em;margin:10px 0}.hero p{color:#e0e7f8;margin:0;max-width:620px}
+main{padding:28px 0 64px}.search-panel,.result,.empty,.how{background:white;border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 8px 26px #14213d08}
+.search-panel{margin-top:-5px}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:15px}.tab{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 15px;font:inherit;font-weight:750;cursor:pointer}.tab.active{background:var(--navy);border-color:var(--navy);color:white}
+.search-row{display:flex;gap:9px}.search-row input{min-width:0;flex:1;border:1px solid #cfd7e5;border-radius:12px;padding:14px 15px;font:inherit;font-size:1rem;outline:none}.search-row input:focus{border-color:var(--blue);box-shadow:0 0 0 3px #3157d51c}.search-row button{border:0;border-radius:12px;background:var(--blue);color:white;padding:0 22px;font:inherit;font-weight:800;cursor:pointer}
+.hint{font-size:.86rem;color:var(--muted);margin:12px 2px 0}.quick{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}.quick button{border:1px solid var(--line);background:#f7f9fd;border-radius:999px;padding:7px 11px;color:#34415a;cursor:pointer;font:inherit;font-size:.88rem}.quick button:hover{border-color:var(--blue);color:var(--blue)}.history{display:flex;gap:7px;align-items:center;flex-wrap:wrap;margin-top:12px;color:var(--muted);font-size:.84rem}.history button{border:0;background:transparent;color:var(--blue);cursor:pointer;font:inherit;padding:2px 4px}.history .clear-history{color:var(--muted);text-decoration:underline}.section-title{font-size:1.15rem;margin:28px 0 12px;letter-spacing:-.03em}.result{margin-top:18px}.result-top{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.word{font-size:2rem;font-weight:900;letter-spacing:-.05em}.type{font-size:.78rem;font-weight:800;color:#2948b1;background:#edf1ff;padding:5px 10px;border-radius:999px}.pron{color:var(--muted);font-size:.95rem}.meaning{font-size:1.12rem;font-weight:800;margin:12px 0}.sense{background:#f4f7fc;border-radius:13px;padding:14px 16px;margin-top:13px}.sense strong{display:block;margin-bottom:5px}.example{margin:9px 0 0}.example b{color:var(--blue)}.translation{color:var(--muted);font-size:.94rem}
+.empty{margin-top:18px;color:var(--muted)}.empty strong{color:var(--ink)}.suggestions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.suggestions button{background:#f0f3fa;border:0;border-radius:999px;padding:7px 11px;cursor:pointer;color:#34415a}
+.how{margin-top:26px}.how h2{font-size:1.1rem;margin:0 0 8px}.how p{margin:5px 0;color:var(--muted);font-size:.94rem}
+footer{background:var(--navy);color:#cbd4e8;padding:24px 0;font-size:.88rem}footer strong{color:white}
+
+.hero-points{display:flex;gap:18px;flex-wrap:wrap;margin-top:22px;color:#e7edff;font-size:.9rem;font-weight:650}
+.search-intro{display:flex;flex-direction:column;gap:2px;margin-bottom:17px}
+.search-intro strong{font-size:1.22rem;letter-spacing:-.03em}
+.search-intro span{font-size:.9rem;color:var(--muted)}
+.quick-label{font-size:.83rem;font-weight:800;color:#4b5870;margin-top:17px}
+.search-panel{padding:26px}
+.search-row button{min-width:104px;transition:transform .15s,background .15s}
+.search-row button:hover{background:#2446bd;transform:translateY(-1px)}
+.tab{transition:all .15s}
+.tab:hover:not(.active){background:#f2f5fb;border-color:#b9c6dc}
+.result{animation:appear .2s ease-out}
+@keyframes appear{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+.section-title{display:flex;align-items:center;gap:8px}
+.section-title:before{content:"";width:5px;height:20px;border-radius:5px;background:var(--blue)}
+.how{border-left:4px solid var(--blue)}
+.history{padding-top:3px}
+.empty{line-height:1.8}
+@media(max-width:560px){.hero-points{gap:8px 14px}.search-panel{padding:18px}.search-intro strong{font-size:1.12rem}}
+@media(max-width:560px){.search-row{flex-direction:column}.search-row button{padding:13px}.hero{padding:38px 0}.search-panel,.result,.how{padding:17px}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><div class="brand">영어 <span>이맛이야!</span></div></div></header>
+<div class="hero"><div class="wrap"><div class="eyebrow">ENGLISH, THE WAY NATIVES FEEL IT</div><h1>영어는 번역보다<br><span style="color:var(--gold)">느낌</span>으로 이해하세요.</h1><p>단어 · 구동사 · 문법을 검색하면 원어민이 실제로 사용하는 감각과 예문을 쉽게 알려드립니다.</p><div class="hero-points"><span>✓ 핵심 뉘앙스</span><span>✓ 실제 대화 예문</span><span>✓ 쉬운 한국어 설명</span></div></div></div>
+<main class="wrap">
+<div class="search-panel">
+ <div class="tabs" role="group" aria-label="검색 종류">
+  <button class="tab active" data-kind="all">전체</button><button class="tab" data-kind="word">단어</button><button class="tab" data-kind="phrasal">구동사</button><button class="tab" data-kind="grammar">문법</button>
+ </div>
+ <form class="search-row" id="searchForm"><input id="query" type="search" placeholder="영어 단어·구동사·문법을 입력하세요 (예: for, give up)" autocomplete="off"><button type="submit">검색</button></form>
+ <p class="hint">자주 찾는 표현을 바로 눌러보세요.</p>
+ <div class="quick-label">오늘의 추천 검색어</div><div class="quick" aria-label="추천 검색어"><button type="button" data-q="of">of</button><button type="button" data-q="forfeit">forfeit</button><button type="button" data-q="figure out">figure out</button><button type="button" data-q="used to">used to</button><button type="button" data-q="현재완료">현재완료</button></div>
+ <div class="history" id="history" aria-live="polite"></div>
+</div>
+<div id="output" aria-live="polite"></div>
+<div class="how"><h2>이용 방법</h2><p>① 단어, 구동사 또는 문법 표현을 입력하세요.</p><p>② 원어민이 느끼는 핵심 뉘앙스를 확인하세요.</p><p>③ 예문과 한국어 설명으로 실제 쓰임을 익히세요.</p><p>검색 기록은 이 기기의 브라우저에만 저장되며, 기록 삭제를 누르면 지울 수 있습니다. 현재 검색은 등록된 학습 데이터에서 결과를 찾습니다. AI 실시간 답변 기능은 아직 연결되어 있지 않습니다.</p></div>
+</main>
+<footer><div class="wrap"><strong>영어 이맛이야!</strong><br>외우기보다 감각으로 이해하는 영어</div></footer>
+<script>
+const entries=[
+{term:"for",kind:"word",label:"전치사",pron:"/fɔːr/",meaning:"어떤 대상·목적·기간을 향해 연결하는 느낌",feel:"FOR는 단순히 ‘~을 위해’ 하나로 고정되지 않아요. 무엇을 위한 것인지, 누구에게 향하는지, 시간이 얼마나 이어지는지를 연결합니다.",examples:[["This is for you.","이건 너를 위한 거야."],["I've lived here for ten years.","나는 여기서 10년 동안 살아왔어."]]},
+{term:"of",kind:"word",label:"전치사",pron:"/əv, ʌv/",meaning:"전체에서 일부를 떼어 관계를 맺거나, 소속·재료·특징을 연결하는 느낌",feel:"OF는 앞의 명사를 뒤의 내용으로 구체화하는 연결고리예요. ‘~의’로 번역되지만 소유만 뜻하는 것은 아닙니다.",examples:[["a cup of coffee","커피 한 잔"],["the color of the sky","하늘의 색"]]},
+{term:"crave",kind:"word",label:"동사",pron:"/kreɪv/",meaning:"무언가를 몹시 원하고 강하게 당기는 느낌",feel:"그냥 want보다 욕구가 훨씬 강해요. 음식뿐 아니라 관심, 인정, 경험에도 씁니다.",examples:[["I’m craving pizza.","피자가 너무 당겨."],["She craves attention.","그녀는 관심을 몹시 원해."]]},
+{term:"carve",kind:"word",label:"동사",pron:"/kɑːrv/",meaning:"단단한 것을 깎거나 파서 모양·공간을 만들어 내다",feel:"칼이나 도구로 조금씩 깎아 형태를 만드는 그림이에요. 시간을 내다(carve out time)처럼 비유적으로도 씁니다.",examples:[["He carved a name into the wood.","그는 나무에 이름을 새겼어."],["I need to carve out some time.","시간을 따로 좀 내야 해."]]},
+{term:"doable",kind:"word",label:"형용사",pron:"/ˈduːəbl/",meaning:"현실적으로 해낼 수 있는, 감당 가능한",feel:"완벽하게 쉽다는 뜻이 아니라, 조건을 보면 ‘그래, 이 정도면 해볼 만해’라는 느낌이에요.",examples:[["The task is difficult but doable.","그 일은 어렵지만 해낼 수 있어."],["Is Friday doable for you?","금요일 괜찮겠어?"]]},
+{term:"pad",kind:"word",label:"명사·동사",pron:"/pæd/",meaning:"충격을 줄이거나 보호하는 덧댐·패드; 부드러운 것으로 채우다",feel:"딱딱하거나 불편한 곳에 쿠션을 더해 보호하는 이미지예요. 문맥에 따라 메모장, 발바닥 패드 등도 뜻합니다.",examples:[["Use a knee pad.","무릎 보호대를 사용해."],["She padded the box with paper.","그녀는 종이로 상자 안을 완충했어."]]},
+{term:"artisan",kind:"word",label:"명사",pron:"/ˈɑːrtɪzən/",meaning:"기술과 손재주로 물건을 만드는 숙련된 장인",feel:"대량생산보다 개인의 기술과 정성이 드러나는 수공예 제작자를 떠올리면 돼요.",examples:[["The market sells artisan bread.","그 시장은 장인이 만든 빵을 팔아."]]},
+{term:"discriminate",kind:"word",label:"동사",pron:"/dɪˈskrɪməneɪt/",meaning:"차이를 구별하다; 부당하게 차별하다",feel:"무엇을 기준으로 구분한다는 중립적 의미도 있지만, 사람을 대상으로 하면 ‘차별하다’라는 부정적 의미로 자주 쓰입니다.",examples:[["It's hard to discriminate between the twins.","쌍둥이를 구별하기 어려워."],["The law prohibits employers from discriminating.","그 법은 고용주의 차별을 금지해."]]},
+{term:"forfeit",kind:"word",label:"동사·명사",pron:"/ˈfɔːrfɪt/",meaning:"규칙이나 잘못 때문에 권리·기회·돈 등을 잃거나 포기하다",feel:"자발적으로 가볍게 포기한다기보다, 조건을 어겨서 대가로 빼앗기거나 권리를 상실하는 느낌이 강해요.",examples:[["You may forfeit your deposit.","보증금을 잃을 수도 있어."],["He had to forfeit the game.","그는 경기 몰수패를 당해야 했어."]]},
+{term:"give up",kind:"phrasal",label:"구동사",meaning:"하던 일을 포기하거나 더는 시도하지 않다",feel:"계속 밀고 가던 것을 내려놓는 느낌이에요. 목적어가 있으면 give it up처럼 대명사는 가운데에 둡니다.",examples:[["Don't give up.","포기하지 마."],["She gave up smoking.","그녀는 담배를 끊었어."]]},
+{term:"look forward to",kind:"phrasal",label:"구동사",meaning:"어떤 일을 기대하며 기다리다",feel:"미래의 일을 생각하면 기분이 좋아지고 기다려지는 느낌이에요. 여기서 to는 전치사라 뒤에 명사나 동명사(-ing)가 옵니다.",examples:[["I look forward to seeing you.","너를 만나길 기대하고 있어."],["We’re looking forward to the trip.","우리는 그 여행을 기대하고 있어."]]},
+{term:"put off",kind:"phrasal",label:"구동사",meaning:"일정이나 행동을 미루다",feel:"해야 할 일을 지금 하지 않고 뒤로 밀어 두는 느낌입니다.",examples:[["Don't put it off until tomorrow.","그걸 내일까지 미루지 마."],["They put off the meeting.","그들은 회의를 연기했어."]]},
+{term:"find out",kind:"phrasal",label:"구동사",meaning:"몰랐던 사실을 알아내다·알게 되다",feel:"조사하거나 경험한 끝에 감춰져 있던 정보가 드러나는 느낌이에요.",examples:[["I found out the truth.","나는 진실을 알아냈어."]]},
+{term:"give in",kind:"phrasal",label:"구동사",meaning:"버티다가 결국 양보하거나 굴복하다",feel:"처음에는 저항했지만 압박이나 설득을 이기지 못하고 받아들이는 느낌입니다.",examples:[["He finally gave in.","그는 결국 양보했어."]]},
+{term:"현재완료",kind:"grammar",label:"문법",meaning:"과거의 일이 현재와 연결되어 있음을 나타내는 시제",feel:"단순히 과거 시점을 말하기보다, 과거에 시작된 경험·변화·결과·상태가 지금과 어떤 관련이 있는지 보여줍니다.",examples:[["I have lost my keys.","열쇠를 잃어버렸어. (지금도 없는 상태)"],["She has lived here for years.","그녀는 여기서 여러 해 살아왔어."]]},
+{term:"현재완료진행",kind:"grammar",label:"문법",meaning:"과거부터 지금까지 이어진 동작이나 활동을 강조",feel:"얼마나 오래 계속해 왔는지, 그 활동의 지속 과정에 초점을 둡니다.",examples:[["I've been waiting for an hour.","한 시간째 기다리고 있어."]]},
+{term:"a와 the",kind:"grammar",label:"관사",meaning:"a는 특정되지 않은 하나, the는 말하는 사람끼리 특정할 수 있는 대상",feel:"처음 꺼내거나 아무거나 하나를 말할 때 a/an, 서로 어떤 것인지 알거나 특정할 때 the를 씁니다.",examples:[["I saw a dog. The dog was cute.","개 한 마리를 봤어. 그 개는 귀여웠어."]]},
+{term:"동명사",kind:"grammar",label:"문법",meaning:"동사에 -ing를 붙여 문장 안에서 명사처럼 쓰는 형태",feel:"동작을 하나의 활동이나 일로 바라보는 방식입니다.",examples:[["I enjoy reading.","나는 독서를 즐겨."],["Swimming is good exercise.","수영은 좋은 운동이야."]]}
+,{term:"get over",kind:"phrasal",label:"구동사",meaning:"힘든 일이나 감정에서 회복하다; 극복하다",feel:"마음이나 몸을 짓누르던 상태를 지나 그 영향에서 벗어나는 느낌이에요.",examples:[["It took me months to get over the breakup.","이별을 극복하는 데 몇 달이 걸렸어."],["I hope you get over your cold soon.","감기가 곧 낫길 바라."]]}
+,{term:"run into",kind:"phrasal",label:"구동사",meaning:"우연히 만나다; 문제에 부딪히다",feel:"계획해서 만나는 게 아니라 길에서 갑자기 마주치거나, 예상하지 못한 문제와 맞닥뜨리는 느낌이에요.",examples:[["I ran into an old friend.","옛 친구를 우연히 만났어."],["We ran into a problem.","우리는 문제에 부딪혔어."]]}
+,{term:"come up with",kind:"phrasal",label:"구동사",meaning:"생각·해결책·아이디어를 내놓다",feel:"머릿속에서 생각을 끌어올려 실제로 제안하는 이미지예요.",examples:[["She came up with a great idea.","그녀가 멋진 아이디어를 생각해 냈어."]]}
+,{term:"carry on",kind:"phrasal",label:"구동사",meaning:"계속하다; 하던 일을 이어가다",feel:"중단하지 않고 지금 하던 흐름을 그대로 이어가는 느낌이에요.",examples:[["Please carry on with your work.","하던 일을 계속하세요."]]}
+,{term:"figure out",kind:"phrasal",label:"구동사",meaning:"생각하거나 따져서 이해하다·해결하다",feel:"복잡하거나 불분명한 것을 머릿속으로 풀어 답을 찾아내는 느낌이에요.",examples:[["I can't figure out how it works.","그게 어떻게 작동하는지 도무지 모르겠어."],["We'll figure it out.","우리가 방법을 찾아낼 거야."]]}
+,{term:"turn down",kind:"phrasal",label:"구동사",meaning:"제안·요청을 거절하다; 소리를 낮추다",feel:"들어온 제안이나 소리의 수준을 아래로 내리는 이미지에서 두 의미가 나와요.",examples:[["He turned down the offer.","그는 그 제안을 거절했어."],["Could you turn down the music?","음악 소리 좀 줄여줄래?"]]}
+,{term:"make up",kind:"phrasal",label:"구동사",meaning:"화해하다; 지어내다; 구성하다",feel:"없는 것을 만들어 채우거나 관계를 다시 맞추는 느낌이에요. 문맥에 따라 의미가 크게 달라집니다.",examples:[["They argued but made up later.","그들은 다퉜지만 나중에 화해했어."],["He made up an excuse.","그는 핑계를 지어냈어."]]}
+,{term:"used to",kind:"grammar",label:"문법 표현",meaning:"과거에는 자주 그랬지만 지금은 그렇지 않은 습관·상태",feel:"과거의 익숙했던 모습과 현재의 차이를 은근히 드러내는 표현이에요.",examples:[["I used to live in Busan.","예전에는 부산에 살았어."],["She used to work here.","그녀는 예전에 여기서 일했어."]]}
+,{term:"be used to",kind:"grammar",label:"문법 표현",meaning:"~에 익숙하다",feel:"어떤 상황이 낯설지 않고 익숙해진 상태예요. to는 전치사라 뒤에 명사나 -ing가 옵니다.",examples:[["I'm used to getting up early.","나는 일찍 일어나는 데 익숙해."]]}
+,{term:"have to",kind:"grammar",label:"조동사 표현",meaning:"~해야 한다; 필요나 의무가 있다",feel:"상황이나 규칙 때문에 해야 하는 느낌이 강해요. must보다 외부 조건을 말할 때 자주 씁니다.",examples:[["I have to go now.","나 이제 가야 해."],["You have to wear a seat belt.","안전벨트를 매야 해."]]}
+,{term:"should",kind:"grammar",label:"조동사",meaning:"~하는 게 좋겠다; ~해야 한다",feel:"강제 명령보다는 조언이나 합리적인 기대를 나타내는 느낌이에요.",examples:[["You should get some rest.","좀 쉬는 게 좋겠어."]]}
+,{term:"although",kind:"grammar",label:"접속사",meaning:"비록 ~이지만",feel:"앞뒤 내용이 예상과 반대되는 방향으로 이어질 때 쓰는 연결 표현이에요.",examples:[["Although it was raining, we went out.","비가 오고 있었지만 우리는 외출했어."]]}
+,{term:"in spite of",kind:"grammar",label:"전치사 표현",meaning:"~에도 불구하고",feel:"장애물이 있는데도 결과가 달라지지 않았다는 느낌이에요. 뒤에는 명사나 동명사가 옵니다.",examples:[["In spite of the rain, we went out.","비에도 불구하고 우리는 외출했어."]]}
+,{term:"a little",kind:"grammar",label:"수량 표현",meaning:"조금; 약간",feel:"셀 수 없는 대상의 양이 적지만 어느 정도 있다는 느낌이에요. little만 쓰면 거의 없다는 부정적 느낌이 강해집니다.",examples:[["I need a little time.","시간이 조금 필요해."]]}
+,{term:"actually",kind:"word",label:"부사",pron:"/ˈæktʃuəli/",meaning:"실제로는; 사실은",feel:"상대가 생각한 것과 다르거나, 사실을 바로잡을 때 자주 꺼내는 말이에요. 문맥에 따라 부드럽게 정정하거나 강조합니다.",examples:[["Actually, I don't agree.","사실 나는 동의하지 않아."],["It's actually quite easy.","그건 실제로 꽤 쉬워."]]}
+,{term:"eventually",kind:"word",label:"부사",pron:"/ɪˈventʃuəli/",meaning:"결국; 오랜 과정 끝에 마침내",feel:"시간이 걸리거나 여러 일이 지난 뒤 마지막에 도달한 결과를 말해요.",examples:[["We eventually found the place.","우리는 결국 그 장소를 찾았어."]]}
+,{term:"afford",kind:"word",label:"동사",pron:"/əˈfɔːrd/",meaning:"(돈·시간·여유가 있어) 감당하다·할 수 있다",feel:"단순히 원한다는 뜻이 아니라 비용이나 여건을 따졌을 때 감당할 수 있다는 느낌이에요.",examples:[["I can't afford a new car.","새 차를 살 형편이 안 돼."],["We can't afford to waste time.","우리는 시간을 낭비할 여유가 없어."]]}
+,{term:"rather",kind:"word",label:"부사",pron:"/ˈræðər/",meaning:"다소·꽤; 오히려; 차라리",feel:"정도나 선택을 살짝 틀어 말하는 표현이에요. rather than은 ‘~보다는’이라는 대비를 만듭니다.",examples:[["It's rather cold today.","오늘은 꽤 춥네."],["I'd rather stay home.","차라리 집에 있고 싶어."]]}
+,{term:"worth",kind:"word",label:"형용사",pron:"/wɜːrθ/",meaning:"~할 가치가 있는; ~의 값어치가 있는",feel:"시간·돈·노력을 들일 만한 가치가 있는지 평가할 때 써요. 뒤에 동사가 오면 보통 -ing 형태입니다.",examples:[["It's worth trying.","시도해 볼 가치가 있어."],["The painting is worth a lot.","그 그림은 값어치가 커."]]}
+,{term:"despite",kind:"word",label:"전치사",pron:"/dɪˈspaɪt/",meaning:"~에도 불구하고",feel:"어떤 조건이 결과를 막을 것 같지만 실제로는 그렇지 않았다는 대비를 만들어요. 뒤에는 명사나 동명사가 옵니다.",examples:[["Despite the noise, I slept well.","시끄러웠는데도 나는 잘 잤어."]]}
+
+];
+let selected="all";
+const output=document.getElementById("output"), input=document.getElementById("query");
+document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.remove("active"));b.classList.add("active");selected=b.dataset.kind;if(input.value.trim())search(input.value)}));
+function norm(s){return String(s??"").toLowerCase().trim().replace(/\s+/g," ").replace(/[’‘]/g,"'")}
+function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function saveSearch(q){let list=[];try{list=JSON.parse(localStorage.getItem("englishThisIsItHistory")||"[]")}catch{}list=[q,...list.filter(x=>norm(x)!==norm(q))].slice(0,6);try{localStorage.setItem("englishThisIsItHistory",JSON.stringify(list))}catch{}renderHistory()}
+function renderHistory(){const el=document.getElementById("history");if(!el)return;let list=[];try{list=JSON.parse(localStorage.getItem("englishThisIsItHistory")||"[]")}catch{}el.innerHTML=list.length?'<span>최근 검색</span>'+list.map(x=>`<button type="button" data-history="${escapeHTML(x)}">${escapeHTML(x)}</button>`).join('')+'<button type="button" class="clear-history" id="clearHistory">기록 삭제</button>':'';el.querySelectorAll('[data-history]').forEach(b=>b.onclick=()=>{input.value=b.dataset.history;search(input.value)});const clear=document.getElementById('clearHistory');if(clear)clear.onclick=()=>{try{localStorage.removeItem('englishThisIsItHistory')}catch{}renderHistory()}}
+function search(q){const query=norm(q);if(!query){output.innerHTML="";return}saveSearch(q.trim());
+const pool=entries.filter(e=>selected==="all"||e.kind===selected);
+const hits=pool.map(e=>{const fields=[e.term,e.label,e.meaning,e.feel,...(e.examples||[]).flat()];const values=fields.map(norm);let score=0;if(norm(e.term)===query)score+=100;if(norm(e.term).startsWith(query))score+=50;if(values.some(v=>v.includes(query)))score+=10;if(values.some(v=>v.split(/[\s,;.!?()]+/).includes(query)))score+=5;return {e,score}}).filter(x=>x.score>0).sort((a,b)=>b.score-a.score).map(x=>x.e);
+if(!hits.length){output.innerHTML=`<div class="empty"><strong>검색 결과가 없어요.</strong><br>다른 표현이나 짧은 핵심 단어로 다시 검색해 보세요. 아직 등록되지 않은 표현일 수 있습니다.<div class="suggestions"><button data-q="actually">actually</button><button data-q="figure out">figure out</button><button data-q="worth">worth</button><button data-q="현재완료">현재완료</button></div></div>`;output.querySelectorAll("[data-q]").forEach(b=>b.onclick=()=>{input.value=b.dataset.q;search(input.value)});return}
+output.innerHTML=`<h2 class="section-title">검색 결과 ${hits.length}건</h2>`+hits.map(e=>`<article class="result"><div class="result-top"><span class="word">${escapeHTML(e.term)}</span><span class="type">${escapeHTML(e.label)}</span>${e.pron?`<span class="pron">${escapeHTML(e.pron)}</span>`:""}</div><div class="meaning">${escapeHTML(e.meaning)}</div><div class="sense"><strong>원어민이 느끼는 핵심 감각</strong>${escapeHTML(e.feel)}</div><div class="sense"><strong>실제 예문</strong>${e.examples.map(x=>`<div class="example"><b>${escapeHTML(x[0])}</b><div class="translation">${escapeHTML(x[1])}</div></div>`).join("")}</div></article>`).join("");
+}
+document.getElementById("searchForm").addEventListener("submit",e=>{e.preventDefault();search(input.value)});
+document.querySelectorAll('[data-q]').forEach(b=>b.addEventListener('click',()=>{input.value=b.dataset.q;search(input.value)}));
+renderHistory();
+</script>
+</body></html>
